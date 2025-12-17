@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pagemodels="clr-namespace:tugas4pvl.PageModels"
+             xmlns:models="clr-namespace:tugas4pvl.Models"
+             x:Class="tugas4pvl.Pages.KelasListPage"
+             x:DataType="pagemodels:KelasListPageModel"
+             Title="Data Kelas">
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+        <!-- Search Bar -->
+        <Border Grid.Row="0" 
+                Stroke="#E0E0E0"
+                StrokeThickness="1"
+                Padding="10"
+                Margin="0,0,0,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <SearchBar Grid.Column="0"
+                          Placeholder="Cari kode mata kuliah atau kode dosen..."
+                          Text="{Binding SearchText}"
+                          SearchCommand="{Binding SearchCommand}"
+                          VerticalOptions="Center"/>
+
+                <Button Grid.Column="1"
+                       Text="Cari"
+                       Command="{Binding SearchCommand}"
+                       BackgroundColor="#2196F3"
+                       TextColor="White"
+                       CornerRadius="5"
+                       Padding="15,5"
+                       Margin="5,0"/>
+
+                <Button Grid.Column="2"
+                       Text="+ Tambah"
+                       Command="{Binding AddKelasCommand}"
+                       BackgroundColor="#4CAF50"
+                       TextColor="White"
+                       CornerRadius="5"
+                       Padding="15,5"/>
+            </Grid>
+        </Border>
+
+        <!-- List -->
+        <RefreshView Grid.Row="1"
+                    IsRefreshing="{Binding IsRefreshing}"
+                    Command="{Binding RefreshCommand}">
+            <CollectionView x:Name="KelasCollection"
+                           ItemsSource="{Binding KelasList}"
+                           EmptyView="Tidak ada data kelas">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Kelas">
+                        <Border Stroke="#E0E0E0"
+                               StrokeThickness="1"
+                               Padding="15"
+                               Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="*,60,60" RowDefinitions="Auto,Auto,Auto,Auto">
+                                <!-- Kode Mata Kuliah -->
+                                <Label Grid.Row="0" Grid.Column="0"
+                                      Text="{Binding KodeMataKuliah}"
+                                      FontSize="18"
+                                      FontAttributes="Bold"
+                                      TextColor="#212121"/>
+
+                                <!-- Kode Dosen -->
+                                <Label Grid.Row="1" Grid.Column="0"
+                                      FontSize="14"
+                                      TextColor="#666666"
+                                      Margin="0,2,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Dosen: " FontAttributes="Bold"/>
+                                            <Span Text="{Binding KodeDosen}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Hari dan Jam -->
+                                <Label Grid.Row="2" Grid.Column="0"
+                                      FontSize="14"
+                                      TextColor="#666666"
+                                      Margin="0,2,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Jadwal: " FontAttributes="Bold"/>
+                                            <Span Text="{Binding Hari}"/>
+                                            <Span Text=", "/>
+                                            <Span Text="{Binding Jam}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Ruang Kelas -->
+                                <Label Grid.Row="3" Grid.Column="0"
+                                      FontSize="12"
+                                      TextColor="#999999"
+                                      Margin="0,5,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Ruang: "/>
+                                            <Span Text="{Binding RuangKelas}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Edit Button -->
+                                <Button Grid.Row="0" Grid.RowSpan="4" Grid.Column="1"
+                                       Text="Edit"
+                                       Clicked="OnEditClicked"
+                                       CommandParameter="{Binding .}"
+                                       BackgroundColor="#2196F3"
+                                       TextColor="White"
+                                       CornerRadius="5"
+                                       FontSize="12"
+                                       Padding="0"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Fill"
+                                       Margin="5,0"/>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Row="0" Grid.RowSpan="4" Grid.Column="2"
+                                       Text="Hapus"
+                                       Clicked="OnDeleteClicked"
+                                       CommandParameter="{Binding .}"
+                                       BackgroundColor="#F44336"
+                                       TextColor="White"
+                                       CornerRadius="5"
+                                       FontSize="12"
+                                       Padding="0"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Fill"
+                                       Margin="5,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#2196F3"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

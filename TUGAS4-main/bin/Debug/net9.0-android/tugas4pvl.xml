@@ -1,0 +1,1122 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>tugas4pvl</name>
+    </assembly>
+    <members>
+        <member name="T:tugas4pvl.Data.CategoryRepository">
+            <summary>
+            Repository class for managing categories in the database.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.#ctor(Microsoft.Extensions.Logging.ILogger{tugas4pvl.Data.CategoryRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:tugas4pvl.Data.CategoryRepository"/> class.
+            </summary>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Category table if it does not exist.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.ListAsync">
+            <summary>
+            Retrieves a list of all categories from the database.
+            </summary>
+            <returns>A list of <see cref="T:tugas4pvl.Models.Category"/> objects.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific category by its ID.
+            </summary>
+            <param name="id">The ID of the category.</param>
+            <returns>A <see cref="T:tugas4pvl.Models.Category"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.SaveItemAsync(tugas4pvl.Models.Category)">
+            <summary>
+            Saves a category to the database. If the category ID is 0, a new category is created; otherwise, the existing category is updated.
+            </summary>
+            <param name="item">The category to save.</param>
+            <returns>The ID of the saved category.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.DeleteItemAsync(tugas4pvl.Models.Category)">
+            <summary>
+            Deletes a category from the database.
+            </summary>
+            <param name="item">The category to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.CategoryRepository.DropTableAsync">
+            <summary>
+            Drops the Category table from the database.
+            </summary>
+        </member>
+        <member name="T:tugas4pvl.Data.ProjectRepository">
+            <summary>
+            Repository class for managing projects in the database.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.#ctor(tugas4pvl.Data.TaskRepository,tugas4pvl.Data.TagRepository,Microsoft.Extensions.Logging.ILogger{tugas4pvl.Data.ProjectRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:tugas4pvl.Data.ProjectRepository"/> class.
+            </summary>
+            <param name="taskRepository">The task repository instance.</param>
+            <param name="tagRepository">The tag repository instance.</param>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Project table if it does not exist.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.ListAsync">
+            <summary>
+            Retrieves a list of all projects from the database.
+            </summary>
+            <returns>A list of <see cref="T:tugas4pvl.Models.Project"/> objects.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific project by its ID.
+            </summary>
+            <param name="id">The ID of the project.</param>
+            <returns>A <see cref="T:tugas4pvl.Models.Project"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.SaveItemAsync(tugas4pvl.Models.Project)">
+            <summary>
+            Saves a project to the database. If the project ID is 0, a new project is created; otherwise, the existing project is updated.
+            </summary>
+            <param name="item">The project to save.</param>
+            <returns>The ID of the saved project.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.DeleteItemAsync(tugas4pvl.Models.Project)">
+            <summary>
+            Deletes a project from the database.
+            </summary>
+            <param name="item">The project to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.ProjectRepository.DropTableAsync">
+            <summary>
+            Drops the Project table from the database.
+            </summary>
+        </member>
+        <member name="T:tugas4pvl.Data.TagRepository">
+            <summary>
+            Repository class for managing tags in the database.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.#ctor(Microsoft.Extensions.Logging.ILogger{tugas4pvl.Data.TagRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:tugas4pvl.Data.TagRepository"/> class.
+            </summary>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Tag and ProjectsTags tables if they do not exist.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.ListAsync">
+            <summary>
+            Retrieves a list of all tags from the database.
+            </summary>
+            <returns>A list of <see cref="T:tugas4pvl.Models.Tag"/> objects.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.ListAsync(System.Int32)">
+            <summary>
+            Retrieves a list of tags associated with a specific project.
+            </summary>
+            <param name="projectID">The ID of the project.</param>
+            <returns>A list of <see cref="T:tugas4pvl.Models.Tag"/> objects.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific tag by its ID.
+            </summary>
+            <param name="id">The ID of the tag.</param>
+            <returns>A <see cref="T:tugas4pvl.Models.Tag"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.SaveItemAsync(tugas4pvl.Models.Tag)">
+            <summary>
+            Saves a tag to the database. If the tag ID is 0, a new tag is created; otherwise, the existing tag is updated.
+            </summary>
+            <param name="item">The tag to save.</param>
+            <returns>The ID of the saved tag.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.SaveItemAsync(tugas4pvl.Models.Tag,System.Int32)">
+            <summary>
+            Saves a tag to the database and associates it with a specific project.
+            </summary>
+            <param name="item">The tag to save.</param>
+            <param name="projectID">The ID of the project.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.DeleteItemAsync(tugas4pvl.Models.Tag)">
+            <summary>
+            Deletes a tag from the database.
+            </summary>
+            <param name="item">The tag to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.DeleteItemAsync(tugas4pvl.Models.Tag,System.Int32)">
+            <summary>
+            Deletes a tag from a specific project in the database.
+            </summary>
+            <param name="item">The tag to delete.</param>
+            <param name="projectID">The ID of the project.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TagRepository.DropTableAsync">
+            <summary>
+            Drops the Tag and ProjectsTags tables from the database.
+            </summary>
+        </member>
+        <member name="T:tugas4pvl.Data.TaskRepository">
+            <summary>
+            Repository class for managing tasks in the database.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.#ctor(Microsoft.Extensions.Logging.ILogger{tugas4pvl.Data.TaskRepository})">
+            <summary>
+            Initializes a new instance of the <see cref="T:tugas4pvl.Data.TaskRepository"/> class.
+            </summary>
+            <param name="logger">The logger instance.</param>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.Init">
+            <summary>
+            Initializes the database connection and creates the Task table if it does not exist.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.ListAsync">
+            <summary>
+            Retrieves a list of all tasks from the database.
+            </summary>
+            <returns>A list of <see cref="T:tugas4pvl.Models.ProjectTask"/> objects.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.ListAsync(System.Int32)">
+            <summary>
+            Retrieves a list of tasks associated with a specific project.
+            </summary>
+            <param name="projectId">The ID of the project.</param>
+            <returns>A list of <see cref="T:tugas4pvl.Models.ProjectTask"/> objects.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.GetAsync(System.Int32)">
+            <summary>
+            Retrieves a specific task by its ID.
+            </summary>
+            <param name="id">The ID of the task.</param>
+            <returns>A <see cref="T:tugas4pvl.Models.ProjectTask"/> object if found; otherwise, null.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.SaveItemAsync(tugas4pvl.Models.ProjectTask)">
+            <summary>
+            Saves a task to the database. If the task ID is 0, a new task is created; otherwise, the existing task is updated.
+            </summary>
+            <param name="item">The task to save.</param>
+            <returns>The ID of the saved task.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.DeleteItemAsync(tugas4pvl.Models.ProjectTask)">
+            <summary>
+            Deletes a task from the database.
+            </summary>
+            <param name="item">The task to delete.</param>
+            <returns>The number of rows affected.</returns>
+        </member>
+        <member name="M:tugas4pvl.Data.TaskRepository.DropTableAsync">
+            <summary>
+            Drops the Task table from the database.
+            </summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.MahasiswaDetailPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.MahasiswaId">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.mahasiswaId"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.Nim">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.nim"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.Nama">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.nama"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.Jurusan">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.jurusan"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.Email">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.email"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.NoTelepon">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.noTelepon"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.Alamat">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.alamat"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.TanggalLahir">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.tanggalLahir"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.JenisKelamin">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.jenisKelamin"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.PageTitle">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.pageTitle"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.IsEditMode">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.isEditMode"/>
+        </member>
+        <member name="M:tugas4pvl.PageModels.MahasiswaDetailPageModel.OnMahasiswaIdChanged(System.Int32)">
+            <summary>Executes the logic for when <see cref="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.MahasiswaId"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.MahasiswaId"/> is changed.</remarks>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.saveCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaDetailPageModel.SaveAsync"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.cancelCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.CancelCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.CancelCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaDetailPageModel.CancelAsync"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaDetailPageModel.deleteCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.DeleteCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaDetailPageModel.DeleteCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaDetailPageModel.DeleteAsync"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.MahasiswaListPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.MahasiswaList">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaListPageModel.mahasiswaList"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.SearchText">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaListPageModel.searchText"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.IsRefreshing">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaListPageModel.isRefreshing"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.IsLoading">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MahasiswaListPageModel.isLoading"/>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.loadDataCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.LoadDataCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.LoadDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.LoadDataAsync"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.searchCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.SearchCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.SearchCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.SearchAsync"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.addMahasiswaCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.AddMahasiswaCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.AddMahasiswaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.AddMahasiswaAsync"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.editMahasiswaCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.EditMahasiswaCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.EditMahasiswaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.EditMahasiswaAsync(tugas4pvl.Models.Mahasiswa)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.deleteMahasiswaCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.DeleteMahasiswaCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.DeleteMahasiswaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.DeleteMahasiswaAsync(tugas4pvl.Models.Mahasiswa)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.refreshCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.RefreshCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.RefreshCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.RefreshAsync"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MahasiswaListPageModel.initializeDatabaseCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MahasiswaListPageModel.InitializeDatabaseCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MahasiswaListPageModel.InitializeDatabaseCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MahasiswaListPageModel.InitializeDatabaseAsync"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.MainPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.TodoCategoryData">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._todoCategoryData"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.TodoCategoryColors">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._todoCategoryColors"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.Tasks">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._tasks"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.Projects">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._projects"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.IsBusy">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._isBusy"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.IsRefreshing">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._isRefreshing"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.Today">
+            <inheritdoc cref="F:tugas4pvl.PageModels.MainPageModel._today"/>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.refreshCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.RefreshCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.RefreshCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.Refresh"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.navigatedToCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.NavigatedToCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.NavigatedToCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.NavigatedTo"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.navigatedFromCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.NavigatedFromCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.NavigatedFromCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.NavigatedFrom"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.appearingCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.AppearingCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.AppearingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.Appearing"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.taskCompletedCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.TaskCompletedCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.TaskCompletedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.TaskCompleted(tugas4pvl.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.addTaskCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.AddTaskCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.AddTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.AddTask"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.navigateToProjectCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.NavigateToProjectCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.NavigateToProjectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.NavigateToProject(tugas4pvl.Models.Project)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.navigateToTaskCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.NavigateToTaskCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.NavigateToTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.NavigateToTask(tugas4pvl.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.MainPageModel.cleanTasksCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.MainPageModel.CleanTasksCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.MainPageModel.CleanTasksCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.MainPageModel.CleanTasks"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.ManageMetaPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.Categories">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ManageMetaPageModel._categories"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.Tags">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ManageMetaPageModel._tags"/>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.appearingCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.AppearingCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.AppearingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.Appearing"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.saveCategoriesCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.SaveCategoriesCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.SaveCategoriesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.SaveCategories"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.deleteCategoryCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.DeleteCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.DeleteCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.DeleteCategory(tugas4pvl.Models.Category)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.addCategoryCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.AddCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.AddCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.AddCategory"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.saveTagsCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.SaveTagsCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.SaveTagsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.SaveTags"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.deleteTagCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.DeleteTagCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.DeleteTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.DeleteTag(tugas4pvl.Models.Tag)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.addTagCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.AddTagCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.AddTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.AddTag"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ManageMetaPageModel.resetCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ManageMetaPageModel.ResetCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ManageMetaPageModel.ResetCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ManageMetaPageModel.Reset"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.ProjectDetailPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Name">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._name"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Description">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._description"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Tasks">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._tasks"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Categories">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._categories"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Category">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._category"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.CategoryIndex">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._categoryIndex"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.AllTags">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._allTags"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Icon">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._icon"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.IsBusy">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._isBusy"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.Icons">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectDetailPageModel._icons"/>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.taskCompletedCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.TaskCompletedCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.TaskCompletedCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.TaskCompleted(tugas4pvl.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.saveCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.Save"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.addTaskCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.AddTaskCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.AddTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.AddTask"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.deleteCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.DeleteCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.DeleteCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.Delete"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.navigateToTaskCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.NavigateToTaskCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.NavigateToTaskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.NavigateToTask(tugas4pvl.Models.ProjectTask)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.toggleTagCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.ToggleTagCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.ToggleTagCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.ToggleTag(tugas4pvl.Models.Tag)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectDetailPageModel.cleanTasksCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectDetailPageModel.CleanTasksCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectDetailPageModel.CleanTasksCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectDetailPageModel.CleanTasks"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.ProjectListPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectListPageModel.Projects">
+            <inheritdoc cref="F:tugas4pvl.PageModels.ProjectListPageModel._projects"/>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectListPageModel.appearingCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectListPageModel.AppearingCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectListPageModel.AppearingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectListPageModel.Appearing"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectListPageModel.navigateToProjectCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectListPageModel.NavigateToProjectCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectListPageModel.NavigateToProjectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectListPageModel.NavigateToProject(tugas4pvl.Models.Project)"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.ProjectListPageModel.addProjectCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.ProjectListPageModel.AddProjectCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.ProjectListPageModel.AddProjectCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.ProjectListPageModel.AddProject"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.PageModels.TaskDetailPageModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.Title">
+            <inheritdoc cref="F:tugas4pvl.PageModels.TaskDetailPageModel._title"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.IsCompleted">
+            <inheritdoc cref="F:tugas4pvl.PageModels.TaskDetailPageModel._isCompleted"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.Projects">
+            <inheritdoc cref="F:tugas4pvl.PageModels.TaskDetailPageModel._projects"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.Project">
+            <inheritdoc cref="F:tugas4pvl.PageModels.TaskDetailPageModel._project"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.SelectedProjectIndex">
+            <inheritdoc cref="F:tugas4pvl.PageModels.TaskDetailPageModel._selectedProjectIndex"/>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.IsExistingProject">
+            <inheritdoc cref="F:tugas4pvl.PageModels.TaskDetailPageModel._isExistingProject"/>
+        </member>
+        <member name="F:tugas4pvl.PageModels.TaskDetailPageModel.saveCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.TaskDetailPageModel.SaveCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.SaveCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.TaskDetailPageModel.Save"/>.</summary>
+        </member>
+        <member name="F:tugas4pvl.PageModels.TaskDetailPageModel.deleteCommand">
+            <summary>The backing field for <see cref="P:tugas4pvl.PageModels.TaskDetailPageModel.DeleteCommand"/>.</summary>
+        </member>
+        <member name="P:tugas4pvl.PageModels.TaskDetailPageModel.DeleteCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:tugas4pvl.PageModels.TaskDetailPageModel.Delete"/>.</summary>
+        </member>
+        <member name="T:tugas4pvl.Services.IErrorHandler">
+            <summary>
+            Error Handler Service.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Services.IErrorHandler.HandleError(System.Exception)">
+            <summary>
+            Handle error in UI.
+            </summary>
+            <param name="ex">Exception being thrown.</param>
+        </member>
+        <member name="T:tugas4pvl.Services.ModalErrorHandler">
+            <summary>
+            Modal Error Handler.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Services.ModalErrorHandler.HandleError(System.Exception)">
+            <summary>
+            Handle error in UI.
+            </summary>
+            <param name="ex">Exception.</param>
+        </member>
+        <member name="T:tugas4pvl.Utilities.ProjectExtentions">
+            <summary>
+            Project Model Extentions
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Utilities.ProjectExtentions.IsNullOrNew(tugas4pvl.Models.Project)">
+            <summary>
+            Check if the project is null or new.
+            </summary>
+            <param name="project"></param>
+            <returns></returns>
+        </member>
+        <member name="T:tugas4pvl.Utilities.TaskUtilities">
+            <summary>
+            Task Utilities.
+            </summary>
+        </member>
+        <member name="M:tugas4pvl.Utilities.TaskUtilities.FireAndForgetSafeAsync(System.Threading.Tasks.Task,tugas4pvl.Services.IErrorHandler)">
+            <summary>
+            Fire and Forget Safe Async.
+            </summary>
+            <param name="task">Task to Fire and Forget.</param>
+            <param name="handler">Error Handler.</param>
+        </member>
+        <member name="T:tugas4pvl.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Boolean">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ListProject">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ListProjectTask">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ListTag">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Category">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Project">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ProjectsJson">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.ProjectTask">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Tag">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Int32">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.String">
+            <summary>
+            Defines the source generated JSON serialization contract metadata for a given type.
+            </summary>
+        </member>
+        <member name="P:JsonContext.Default">
+            <summary>
+            The default <see cref="T:System.Text.Json.Serialization.JsonSerializerContext"/> associated with a default <see cref="T:System.Text.Json.JsonSerializerOptions"/> instance.
+            </summary>
+        </member>
+        <member name="P:JsonContext.GeneratedSerializerOptions">
+            <summary>
+            The source-generated options associated with this context.
+            </summary>
+        </member>
+        <member name="M:JsonContext.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:JsonContext.#ctor(System.Text.Json.JsonSerializerOptions)">
+            <inheritdoc/>
+        </member>
+        <member name="M:JsonContext.GetTypeInfo(System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Button.TextColorTo(Microsoft.Maui.Controls.Button,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_DatePicker.TextColorTo(Microsoft.Maui.Controls.DatePicker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Editor.TextColorTo(Microsoft.Maui.Controls.Editor,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Entry.TextColorTo(Microsoft.Maui.Controls.Entry,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_InputView.TextColorTo(Microsoft.Maui.Controls.InputView,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Label.TextColorTo(Microsoft.Maui.Controls.Label,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_Picker.TextColorTo(Microsoft.Maui.Controls.Picker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_RadioButton.TextColorTo(Microsoft.Maui.Controls.RadioButton,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_SearchBar.TextColorTo(Microsoft.Maui.Controls.SearchBar,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="M:Microsoft.Maui.Controls.ColorAnimationExtensions_TimePicker.TextColorTo(Microsoft.Maui.Controls.TimePicker,Microsoft.Maui.Graphics.Color,System.UInt32,System.UInt32,Microsoft.Maui.Easing,System.Threading.CancellationToken)">
+            <summary>
+            Animates the TextColor of an <see cref = "T:Microsoft.Maui.ITextStyle"/> to the given color
+            </summary>
+            <param name = "element"></param>
+            <param name = "color">The target color to animate the <see cref = "P:Microsoft.Maui.ITextStyle.TextColor"/> to</param>
+            <param name = "rate">The time, in milliseconds, between the frames of the animation</param>
+            <param name = "length">The duration, in milliseconds, of the animation</param>
+            <param name = "easing">The easing function to be used in the animation</param>
+            <param name = "token"><see cref = "T:System.Threading.CancellationToken"/></param>
+            <returns>Value indicating if the animation completed successfully or not</returns>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MahasiswaId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MahasiswaId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Nim">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Nim" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Nama">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Nama" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Jurusan">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Jurusan" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.NoTelepon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "NoTelepon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Alamat">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Alamat" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TanggalLahir">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TanggalLahir" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.JenisKelamin">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "JenisKelamin" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PageTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PageTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsEditMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsEditMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MahasiswaList">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MahasiswaList" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TodoCategoryData">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TodoCategoryData" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TodoCategoryColors">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TodoCategoryColors" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Tasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Tasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Projects">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Projects" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Today">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Today" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Tags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Tags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CategoryIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CategoryIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AllTags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AllTags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Icon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Icon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Icons">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Icons" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Project">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Project" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedProjectIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedProjectIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsExistingProject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsExistingProject" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MahasiswaId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MahasiswaId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Nim">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Nim" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Nama">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Nama" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Jurusan">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Jurusan" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.NoTelepon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "NoTelepon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Alamat">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Alamat" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TanggalLahir">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TanggalLahir" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.JenisKelamin">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "JenisKelamin" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PageTitle">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PageTitle" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsEditMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsEditMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MahasiswaList">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MahasiswaList" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SearchText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SearchText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsRefreshing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsRefreshing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TodoCategoryData">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TodoCategoryData" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TodoCategoryColors">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TodoCategoryColors" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Tasks">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Tasks" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Projects">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Projects" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Today">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Today" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Categories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Categories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Tags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Tags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Description">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Description" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Category">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Category" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CategoryIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CategoryIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AllTags">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AllTags" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Icon">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Icon" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Icons">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Icons" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCompleted">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCompleted" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Project">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Project" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedProjectIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedProjectIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsExistingProject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsExistingProject" generated properties.</summary>
+        </member>
+    </members>
+</doc>

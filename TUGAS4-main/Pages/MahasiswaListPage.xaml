@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pagemodels="clr-namespace:tugas4pvl.PageModels"
+             xmlns:models="clr-namespace:tugas4pvl.Models"
+             x:Class="tugas4pvl.Pages.MahasiswaListPage"
+             x:DataType="pagemodels:MahasiswaListPageModel"
+             Title="Data Mahasiswa">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+        <!-- Search Bar -->
+        <Border Grid.Row="0" 
+                Stroke="#E0E0E0"
+                StrokeThickness="1"
+                Padding="10"
+                Margin="0,0,0,10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <SearchBar Grid.Column="0"
+                          Placeholder="Cari nama atau NIM..."
+                          Text="{Binding SearchText}"
+                          SearchCommand="{Binding SearchCommand}"
+                          VerticalOptions="Center"/>
+
+                <Button Grid.Column="1"
+                       Text="Cari"
+                       Command="{Binding SearchCommand}"
+                       BackgroundColor="#2196F3"
+                       TextColor="White"
+                       CornerRadius="5"
+                       Padding="15,5"
+                       Margin="5,0"/>
+
+                <Button Grid.Column="2"
+                       Text="+ Tambah"
+                       Command="{Binding AddMahasiswaCommand}"
+                       BackgroundColor="#4CAF50"
+                       TextColor="White"
+                       CornerRadius="5"
+                       Padding="15,5"/>
+            </Grid>
+        </Border>
+
+        <!-- Tombol Setup Database -->
+        <Border Grid.Row="1" 
+                Stroke="#FF9800"
+                StrokeThickness="2"
+                Padding="10"
+                Margin="0,0,0,10"
+                BackgroundColor="#FFF3E0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="⚙️ Setup Database"
+                      FontSize="14"
+                      FontAttributes="Bold"
+                      TextColor="#E65100"/>
+                <Label Text="Klik tombol di bawah untuk membuat database dan tabel otomatis"
+                      FontSize="12"
+                      TextColor="#666666"/>
+                <Button Text="🔧 Buat Database &amp; Tabel"
+                       Command="{Binding InitializeDatabaseCommand}"
+                       BackgroundColor="#FF9800"
+                       TextColor="White"
+                       CornerRadius="5"
+                       Padding="10"
+                       Margin="0,5,0,0"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- List -->
+        <RefreshView Grid.Row="2"
+                    IsRefreshing="{Binding IsRefreshing}"
+                    Command="{Binding RefreshCommand}">
+            <CollectionView x:Name="MahasiswaCollection"
+                           ItemsSource="{Binding MahasiswaList}"
+                           EmptyView="Tidak ada data mahasiswa">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Mahasiswa">
+                        <Border Stroke="#E0E0E0"
+                               StrokeThickness="1"
+                               Padding="15"
+                               Margin="0,5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10"/>
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="*,60,60" RowDefinitions="Auto,Auto,Auto,Auto">
+                                <!-- Nama Lengkap -->
+                                <Label Grid.Row="0" Grid.Column="0"
+                                      Text="{Binding NamaLengkap}"
+                                      FontSize="18"
+                                      FontAttributes="Bold"
+                                      TextColor="#212121"/>
+
+                                <!-- NIM -->
+                                <Label Grid.Row="1" Grid.Column="0"
+                                      FontSize="14"
+                                      TextColor="#666666"
+                                      Margin="0,2,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="NIM: " FontAttributes="Bold"/>
+                                            <Span Text="{Binding NIM}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Angkatan -->
+                                <Label Grid.Row="2" Grid.Column="0"
+                                      FontSize="14"
+                                      TextColor="#666666"
+                                      Margin="0,2,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Angkatan: " FontAttributes="Bold"/>
+                                            <Span Text="{Binding Angkatan}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Semester -->
+                                <Label Grid.Row="3" Grid.Column="0"
+                                      FontSize="12"
+                                      TextColor="#999999"
+                                      Margin="0,5,0,0">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Semester: "/>
+                                            <Span Text="{Binding Semester}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Edit Button -->
+                                <Button Grid.Row="0" Grid.RowSpan="4" Grid.Column="1"
+                                       Text="Edit"
+                                       Clicked="OnEditClicked"
+                                       CommandParameter="{Binding .}"
+                                       BackgroundColor="#2196F3"
+                                       TextColor="White"
+                                       CornerRadius="5"
+                                       FontSize="12"
+                                       Padding="0"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Fill"
+                                       Margin="5,0"/>
+
+                                <!-- Delete Button -->
+                                <Button Grid.Row="0" Grid.RowSpan="4" Grid.Column="2"
+                                       Text="Hapus"
+                                       Clicked="OnDeleteClicked"
+                                       CommandParameter="{Binding .}"
+                                       BackgroundColor="#F44336"
+                                       TextColor="White"
+                                       CornerRadius="5"
+                                       FontSize="12"
+                                       Padding="0"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Fill"
+                                       Margin="5,0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="2"
+                          IsRunning="{Binding IsLoading}"
+                          IsVisible="{Binding IsLoading}"
+                          Color="#2196F3"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

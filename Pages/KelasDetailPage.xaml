@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pagemodels="clr-namespace:tugas4pvl.PageModels"
+             x:Class="tugas4pvl.Pages.KelasDetailPage"
+             x:DataType="pagemodels:KelasDetailPageModel"
+             Title="{Binding PageTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            
+            <!-- Kode Mata Kuliah -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Kode Mata Kuliah *" FontSize="12" TextColor="#666666"/>
+                    <Entry Text="{Binding KodeMataKuliah}" 
+                           Placeholder="Contoh: TIF123"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Kode Dosen -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Kode Dosen *" FontSize="12" TextColor="#666666"/>
+                    <Entry Text="{Binding KodeDosen}" 
+                           Placeholder="Contoh: DSN001"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Hari -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Hari *" FontSize="12" TextColor="#666666"/>
+                    <Picker ItemsSource="{Binding HariOptions}"
+                           SelectedItem="{Binding Hari}"
+                           Title="Pilih Hari"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Jam -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Jam *" FontSize="12" TextColor="#666666"/>
+                    <Entry Text="{Binding Jam}" 
+                           Placeholder="Contoh: 08:00 - 10:00"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ruang Kelas -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label Text="Ruang Kelas *" FontSize="12" TextColor="#666666"/>
+                    <Entry Text="{Binding RuangKelas}" 
+                           Placeholder="Contoh: R.301"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <!-- Save Button -->
+                <Button Grid.Column="0"
+                       Text="Simpan"
+                       Command="{Binding SaveCommand}"
+                       BackgroundColor="#4CAF50"
+                       TextColor="White"
+                       CornerRadius="8"
+                       HeightRequest="50"/>
+
+                <!-- Cancel Button -->
+                <Button Grid.Column="1"
+                       Text="Batal"
+                       Command="{Binding CancelCommand}"
+                       BackgroundColor="#9E9E9E"
+                       TextColor="White"
+                       CornerRadius="8"
+                       HeightRequest="50"/>
+            </Grid>
+
+            <!-- Delete Button (hanya tampil saat edit mode) -->
+            <Button Text="Hapus Data"
+                   Command="{Binding DeleteCommand}"
+                   BackgroundColor="#F44336"
+                   TextColor="White"
+                   CornerRadius="8"
+                   HeightRequest="50"
+                   IsVisible="{Binding IsEditMode}"
+                   Margin="0,10,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
